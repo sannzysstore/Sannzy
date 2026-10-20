@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sannzy Store — Premium Apps, Streaming & Digital Needs</title>
+<meta name="theme-color" content="#061426">
+<meta name="color-scheme" content="dark">
+<title>Sannzy Store — Premium Apps, Social Media, Domain & WhatsApp Bot</title>
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
-<meta name="description" content="Sannzy Store — Premium apps dan kebutuhan digital. Order melalui Auto Order, Telegram Bot, atau WhatsApp Admin.">
+<meta name="description" content="Sannzy Store menyediakan aplikasi premium, layanan kebutuhan media sosial, open order domain mulai Rp25.000/tahun, sewa bot WhatsApp, dan program reseller.">
 
 <!-- Vercel Web Analytics -->
 <script>
@@ -103,9 +105,6 @@
     top:90%;
     animation:sannzyRight 34s linear infinite;
 }
-
-}
-
 
 /* GERAK KE KIRI */
 
@@ -2149,17 +2148,17 @@ details {
     linear-gradient(180deg, #071629 0%, #030B17 100%);
   opacity: 1;
   visibility: visible;
-  transform: none;
-  will-change: opacity;
+  transform: scale(1);
   transition:
-    opacity .82s cubic-bezier(.22, .61, .36, 1),
-    visibility 0s linear .82s;
+    opacity 1.15s cubic-bezier(.22, .61, .36, 1),
+    transform 1.15s cubic-bezier(.22, .61, .36, 1),
+    visibility 0s linear 1.15s;
 }
 
 #sannzyIntro.is-exiting {
   opacity: 0;
   visibility: hidden;
-  transform: none;
+  transform: scale(1.025);
   pointer-events: none;
 }
 
@@ -2173,10 +2172,9 @@ details {
     linear-gradient(90deg, rgba(96, 165, 250, .075) 1px, transparent 1px),
     radial-gradient(rgba(191, 219, 254, .5) .8px, transparent .8px);
   background-size: 58px 58px, 58px 58px, 23px 23px;
-  opacity: .30;
+  opacity: .45;
   mask-image: radial-gradient(ellipse at center, #000 12%, transparent 82%);
-  /* Latar grid dibuat statis agar browser tidak repaint layar setiap frame. */
-  animation: none;
+  animation: introGridDrift 18s linear infinite;
 }
 
 #sannzyIntro .intro-orb {
@@ -2186,9 +2184,8 @@ details {
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgba(37, 99, 235, .18);
-  filter: blur(44px);
-  animation: introOrbFloat 7s ease-in-out infinite alternate;
-  will-change: transform;
+  filter: blur(65px);
+  animation: introOrbFloat 5s ease-in-out infinite alternate;
 }
 
 #sannzyIntro .intro-orb.orb-a {
@@ -2213,7 +2210,7 @@ details {
   padding: 14px;
   transform: translateY(12px);
   opacity: 0;
-  animation: introContentIn .72s .08s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation: introContentIn .9s .12s cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
 #sannzyIntro .intro-mark {
@@ -2278,7 +2275,7 @@ details {
   letter-spacing: -.075em;
   text-shadow: 0 8px 35px rgba(0, 0, 0, .25);
   opacity: 0;
-  animation: introTitleIn .72s .35s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation: introTitleIn .85s .48s cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
 #sannzyIntro .intro-title span {
@@ -2304,7 +2301,7 @@ details {
   line-height: 1.7;
   letter-spacing: .025em;
   opacity: 0;
-  animation: introTextIn .62s .62s ease forwards;
+  animation: introTextIn .75s .78s ease forwards;
 }
 
 #sannzyIntro .intro-progress {
@@ -2315,18 +2312,16 @@ details {
   border-radius: 99px;
   background: rgba(147, 197, 253, .16);
   opacity: 0;
-  animation: introTextIn .45s .78s ease forwards;
+  animation: introTextIn .5s 1s ease forwards;
 }
 
 #sannzyIntro .intro-progress span {
   display: block;
-  width: 100%;
+  width: 0;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #2563EB, #7DD3FC);
-  box-shadow: 0 0 13px rgba(56, 189, 248, .45);
-  transform: scaleX(0);
-  transform-origin: left center;
+  box-shadow: 0 0 13px rgba(56, 189, 248, .7);
   animation: introProgressFill 4.6s linear forwards;
 }
 
@@ -2350,7 +2345,7 @@ details {
   white-space: nowrap;
   cursor: pointer;
   opacity: 0;
-  animation: introButtonIn .62s .9s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation: introButtonIn .7s 1.15s cubic-bezier(.16, 1, .3, 1) forwards;
   transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
@@ -2369,8 +2364,8 @@ main,
 footer,
 .music-player {
   transition:
-    opacity .78s cubic-bezier(.22, .61, .36, 1),
-    transform .78s cubic-bezier(.22, .61, .36, 1);
+    opacity 1.05s cubic-bezier(.22, .61, .36, 1),
+    transform 1.05s cubic-bezier(.22, .61, .36, 1);
 }
 
 body.sannzy-intro-active {
@@ -2382,7 +2377,7 @@ body.sannzy-intro-active main,
 body.sannzy-intro-active footer,
 body.sannzy-intro-active .music-player {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(15px) scale(.995);
   pointer-events: none;
 }
 
@@ -2390,20 +2385,20 @@ body.sannzy-intro-active .music-player {
 #sannzyIntro.is-exiting .intro-enter {
   animation: none !important;
   opacity: 0;
-  transition: opacity .55s ease, transform .65s cubic-bezier(.22, .61, .36, 1);
+  transition: opacity .45s ease, transform .75s cubic-bezier(.22, .61, .36, 1);
 }
 
 #sannzyIntro.is-exiting .intro-content {
-  transform: translateY(-10px);
+  transform: translateY(-18px) scale(.98);
 }
 
 #sannzyIntro.is-exiting .intro-enter {
-  transform: translate(-50%, 12px);
+  transform: translate(-50%, 18px);
 }
 
 @keyframes introContentIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px) scale(.98); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 @keyframes introTextIn {
@@ -2412,8 +2407,8 @@ body.sannzy-intro-active .music-player {
 }
 
 @keyframes introTitleIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(17px) scale(.97); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 @keyframes introButtonIn {
@@ -2442,8 +2437,8 @@ body.sannzy-intro-active .music-player {
 }
 
 @keyframes introProgressFill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { width: 0; }
+  to { width: 100%; }
 }
 
 @media (max-width: 600px) {
@@ -2647,6 +2642,696 @@ body.sannzy-intro-active .music-player {
   }
 }
 
+
+
+/* =====================================================
+   SANNZY STORE — DOMAIN, BOT RENTAL, SOSMED & RESELLER
+   Additional original sections; blue cloud visual system.
+   ===================================================== */
+.ss-service-link { margin-top: 22px; width: fit-content; }
+.ss-social-section,
+.ss-business-section,
+.ss-reseller-section { position: relative; overflow: hidden; }
+.ss-social-section {
+  background:
+    radial-gradient(ellipse at 6% 10%, rgba(96,165,250,.15), transparent 35%),
+    radial-gradient(ellipse at 94% 82%, rgba(56,189,248,.09), transparent 31%),
+    linear-gradient(180deg, rgba(8,28,52,.54), rgba(4,15,30,.2));
+  border-top: 1px solid rgba(96,165,250,.12);
+  border-bottom: 1px solid rgba(96,165,250,.12);
+}
+.ss-business-section {
+  background:
+    radial-gradient(ellipse at 95% 12%, rgba(56,189,248,.12), transparent 30%),
+    linear-gradient(180deg, rgba(5,17,33,.2), rgba(9,29,52,.34));
+}
+.ss-reseller-section {
+  background:
+    radial-gradient(ellipse at 10% 80%, rgba(59,130,246,.14), transparent 35%),
+    radial-gradient(ellipse at 96% 12%, rgba(125,211,252,.09), transparent 31%);
+  border-top: 1px solid rgba(96,165,250,.14);
+}
+.ss-social-section::before,
+.ss-business-section::before,
+.ss-reseller-section::before {
+  content: ""; position: absolute; pointer-events: none; width: 360px; height: 190px;
+  border-radius: 999px; background: rgba(147,197,253,.07); filter: blur(45px);
+  top: 8%; right: -150px;
+}
+.ss-platform-strip { display:flex; flex-wrap:wrap; gap:9px; margin:-4px 0 28px; }
+.ss-platform-strip span,
+.ss-domain-tags span,
+.ss-product-tags span {
+  display:inline-flex; align-items:center; gap:7px; padding:9px 13px;
+  border:1px solid rgba(96,165,250,.25); border-radius:999px;
+  color:#d8eaff; font-size:12px; font-weight:750;
+  background:rgba(13,37,66,.78);
+}
+.ss-social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.ss-social-card {
+  min-width:0; display:flex; flex-direction:column; padding:27px; border-radius:22px;
+  border:1px solid rgba(96,165,250,.24); position:relative; overflow:hidden;
+  background:linear-gradient(145deg,rgba(16,48,86,.94),rgba(6,23,44,.96));
+  box-shadow:0 22px 55px rgba(0,0,0,.20); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.ss-social-card::after { content:""; position:absolute; width:150px;height:150px;border-radius:50%;right:-60px;top:-55px;background:rgba(125,211,252,.10);filter:blur(2px);pointer-events:none; }
+.ss-social-card:hover,.ss-business-card:hover,.ss-reseller-card:hover { transform:translateY(-4px); border-color:rgba(125,211,252,.55); box-shadow:0 26px 65px rgba(0,0,0,.27); }
+.ss-social-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; position:relative; z-index:1; }
+.ss-social-symbol { display:grid; place-items:center; width:49px;height:49px;border-radius:15px;font-size:24px;font-weight:900;color:#eff8ff;background:linear-gradient(135deg,#3b82f6,#0ea5e9);box-shadow:0 9px 23px rgba(37,99,235,.2); }
+.ss-social-badge,.ss-card-kicker { color:#8ecbff;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase; }
+.ss-social-card h3 { margin:0 0 11px;font-size:22px;letter-spacing:-.7px;line-height:1.2; }
+.ss-social-card p { margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.75; }
+.ss-social-card ul,.ss-check-list { list-style:none; margin:0 0 22px; padding:0; display:grid; gap:10px; }
+.ss-social-card ul { flex:1; }
+.ss-social-card li,.ss-check-list li { position:relative; padding-left:24px;color:#ccdef3;font-size:13px;line-height:1.55; }
+.ss-social-card li::before,.ss-check-list li::before { content:"✓"; position:absolute;left:0;top:0;color:#67e8f9;font-weight:900; }
+.ss-social-card .btn { align-self:flex-start; margin-top:auto; }
+.ss-social-likes .ss-social-symbol { background:linear-gradient(135deg,#60a5fa,#2563eb); }
+.ss-social-followers .ss-social-symbol { background:linear-gradient(135deg,#38bdf8,#0e7490); }
+.ss-social-views .ss-social-symbol { background:linear-gradient(135deg,#818cf8,#2563eb); }
+.ss-social-note { display:flex; align-items:center; gap:13px; margin-top:20px; padding:16px 18px; border:1px solid rgba(96,165,250,.19);border-radius:15px;background:rgba(8,28,51,.72); }
+.ss-note-icon { flex:0 0 27px; width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#174a7d;color:#bfe4ff;font-weight:900; }
+.ss-social-note p { flex:1; margin:0;color:#aebfd4;font-size:12px;line-height:1.75; }
+.ss-social-note strong { color:#e8f4ff; }
+.ss-social-note a { color:#83c9ff;font-weight:800;font-size:12px;white-space:nowrap; }
+.ss-business-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+.ss-business-card { display:flex; flex-direction:column; min-width:0; position:relative; overflow:hidden; padding:27px; border:1px solid rgba(96,165,250,.26); border-radius:22px; background:linear-gradient(155deg,rgba(15,44,79,.96),rgba(5,20,38,.98)); box-shadow:0 22px 60px rgba(0,0,0,.22); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.ss-business-card::before { content:""; position:absolute; width:160px;height:110px;right:-75px;top:-40px;border-radius:100px;background:rgba(125,211,252,.08);filter:blur(8px);pointer-events:none; }
+.ss-card-icon { display:grid;place-items:center;width:51px;height:51px;margin-bottom:22px;border-radius:16px;background:linear-gradient(135deg,#dff4ff,#70baff);color:#0a3261;font-size:25px;font-weight:900;box-shadow:0 12px 27px rgba(37,99,235,.18); }
+.ss-card-kicker { display:block; margin-bottom:10px; }
+.ss-business-card h3,.ss-reseller-card h3 { font-size:24px;line-height:1.2;letter-spacing:-.7px;margin:0 0 12px; }
+.ss-card-copy { color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 20px; }
+.ss-domain-tags,.ss-product-tags { display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px; }
+.ss-domain-tags span,.ss-product-tags span { padding:7px 10px;font-size:11px;background:rgba(10,40,73,.78); }
+.ss-price-box { display:flex;flex-direction:column;gap:5px;padding:16px 17px;margin:0 0 20px;border:1px solid rgba(96,165,250,.22);border-radius:15px;background:linear-gradient(135deg,rgba(24,64,110,.72),rgba(9,32,59,.78)); }
+.ss-price-box small { color:#9fc9f0;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase; }
+.ss-price-box strong { color:#f4faff;font-size:23px;line-height:1.25;letter-spacing:-.5px; }
+.ss-price-box strong em { color:#a8bfdc;font-size:12px;font-style:normal;font-weight:700;letter-spacing:0; }
+.ss-price-box span { color:#a6bad3;font-size:11px;line-height:1.6; }
+.ss-price-box-featured { border-color:rgba(103,232,249,.4);background:linear-gradient(135deg,rgba(14,116,144,.30),rgba(29,78,216,.17)); }
+.ss-price-box-featured strong { color:#8deaff; }
+.ss-business-card .ss-check-list { margin-bottom:23px;flex:1; }
+.ss-card-actions { display:flex;flex-wrap:wrap;gap:9px;margin-top:auto; }
+.ss-card-actions .btn { flex:1 1 145px;padding:13px 14px;font-size:12px; }
+.ss-footnote { display:block;margin-top:14px;color:#839bb7;font-size:10px;line-height:1.65; }
+.ss-reseller-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch; }
+.ss-reseller-card { min-width:0; position:relative; overflow:hidden; padding:30px; border:1px solid rgba(96,165,250,.27);border-radius:24px;background:linear-gradient(150deg,rgba(13,42,76,.96),rgba(5,20,39,.98));box-shadow:0 22px 60px rgba(0,0,0,.22);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.ss-reseller-paid { border-color:rgba(96,165,250,.42); }
+.ss-reseller-free { background:linear-gradient(150deg,rgba(14,61,86,.93),rgba(5,23,41,.98)); }
+.ss-reseller-head { display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px; }
+.ss-reseller-head h3 { margin:5px 0 0;font-size:30px; }
+.ss-reseller-mark { display:grid;place-items:center;flex:0 0 55px;width:55px;height:55px;border-radius:18px;background:linear-gradient(135deg,#bfdbfe,#38bdf8);color:#0b315b;font-size:27px; }
+.ss-reseller-card > p { margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.8; }
+.ss-reseller-card .ss-check-list { margin-bottom:22px; }
+.ss-reseller-card .ss-price-box { margin-bottom:22px; }
+.ss-reseller-note { margin-top:20px;padding:16px 18px;border:1px solid rgba(96,165,250,.20);border-radius:14px;background:rgba(8,28,52,.70);color:#a9bed7;font-size:12px;line-height:1.8; }
+.ss-reseller-note strong { color:#e8f4ff; }
+
+/* Extra service card, social card and links remain legible in the original blue palette. */
+.social-service-preview { position:relative; }
+.social-service-preview .icon { background:linear-gradient(135deg,#1b5ab5,#0b97c9)!important;color:#eff9ff!important; }
+.social-service-preview .ss-service-link { align-self:flex-start; }
+
+/* Keep the expanded desktop navigation neat without changing the site's branding. */
+.nav-links { gap:clamp(8px, .9vw, 14px); min-width:0; }
+.nav-links > a { font-size:12px; white-space:nowrap; }
+
+@media (max-width: 1280px) {
+  .nav-links { gap: 9px; }
+  .nav-links > a { font-size: 12px; }
+  .nav-links a[href="#testimoni"],
+  .nav-links a[href="#keunggulan"] { display:none; }
+}
+@media (max-width: 1080px) {
+  .nav-links { gap: 8px; }
+  .nav-links > a { font-size: 11px; }
+  .nav-links a[href="#cara-order"] { display:none; }
+  .ss-business-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ss-domain-card { grid-column:1 / -1; }
+}
+@media (max-width: 900px) {
+  .site-header { height:82px; }
+  .nav-links { display:none!important; }
+  .menu { display:block!important; }
+  .site-header .nav { position:relative; }
+  .mobile-menu {
+    top:calc(100% + 1px);left:14px;right:14px;position:absolute;z-index:1001;
+    padding:12px;border:1px solid var(--line);border-radius:16px;
+    background:rgba(7,25,47,.98);box-shadow:0 18px 45px rgba(0,0,0,.38);
+  }
+  .mobile-menu.open { display:grid!important;gap:4px; }
+  .mobile-menu a { display:block;padding:13px 12px;border-radius:9px;color:#d8eaff;font-size:14px; }
+  .mobile-menu a:hover,.mobile-menu a:focus-visible { background:rgba(59,130,246,.14); }
+  .hero { padding-top:105px; }
+  .ss-social-grid { grid-template-columns:1fr; }
+  .ss-social-card { padding:24px; }
+  .ss-social-card .btn { width:100%; }
+  .ss-business-grid { grid-template-columns:1fr; }
+  .ss-domain-card { grid-column:auto; }
+  .ss-reseller-grid { grid-template-columns:1fr; }
+  .ss-social-note { align-items:flex-start;flex-wrap:wrap; }
+  .ss-social-note p { flex-basis:calc(100% - 45px); }
+  .ss-social-note a { margin-left:40px;white-space:normal; }
+}
+@media (max-width: 600px) {
+  .ss-platform-strip { gap:7px;margin-bottom:21px; }
+  .ss-platform-strip span { font-size:11px;padding:8px 10px; }
+  .ss-social-card,.ss-business-card,.ss-reseller-card { padding:22px 19px;border-radius:19px; }
+  .ss-business-card h3,.ss-reseller-head h3 { font-size:22px; }
+  .ss-card-actions { display:grid;grid-template-columns:1fr; }
+  .ss-card-actions .btn { width:100%; }
+  .ss-price-box strong { font-size:21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-social-card,.ss-business-card,.ss-reseller-card { transition:none!important; }
+}
+
+
+
+/* =========================================================
+   SANNZY STORE — POPUP PILIHAN ORDER SETELAH INTRO
+   Gaya: clean glass / biru premium, responsif desktop & HP
+   ========================================================= */
+#sannzyOrderModal {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: rgba(3, 12, 28, .58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: none !important;
+}
+#sannzyOrderModal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#sannzyOrderModal .ss-order-dialog {
+  position: relative;
+  width: min(100%, 490px);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid rgba(191, 219, 254, .95);
+  border-radius: 27px;
+  color: #102544;
+  background:
+    radial-gradient(circle at 50% -7%, rgba(147, 197, 253, .4), transparent 38%),
+    linear-gradient(155deg, #ffffff 0%, #f8fbff 58%, #eef6ff 100%);
+  box-shadow: 0 35px 110px rgba(0, 0, 0, .42), 0 0 0 5px rgba(96, 165, 250, .08);
+  transform: none;
+  transition: none !important;
+}
+#sannzyOrderModal.is-open .ss-order-dialog {
+  transform: none;
+}
+#sannzyOrderModal .ss-order-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #d8e7fb;
+  border-radius: 13px;
+  color: #527197;
+  background: rgba(255, 255, 255, .88);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  transition: background .2s ease, transform .2s ease, color .2s ease;
+}
+#sannzyOrderModal .ss-order-close:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .45);
+  outline-offset: 3px;
+}
+#sannzyOrderModal .ss-order-close:hover {
+  color: #1557bd;
+  background: #eaf3ff;
+  transform: rotate(5deg);
+}
+#sannzyOrderModal .ss-order-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3px 18px 22px;
+}
+#sannzyOrderModal .ss-order-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 17px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 23px;
+  color: #fff;
+  background: linear-gradient(140deg, #60a5fa 0%, #2563eb 48%, #123a9b 100%);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, .28), inset 0 1px 0 rgba(255,255,255,.5);
+  font-size: 24px;
+  font-weight: 950;
+  letter-spacing: -2px;
+  transform: rotate(-3deg);
+}
+#sannzyOrderModal .ss-order-mark::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 17px;
+  pointer-events: none;
+}
+#sannzyOrderModal .ss-order-wordmark {
+  margin: 0 0 7px;
+  color: #112745;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+#sannzyOrderModal .ss-order-wordmark span { color: #2563eb; }
+#sannzyOrderModal .ss-order-title {
+  margin: 0;
+  color: #0c1e38;
+  font-size: clamp(25px, 5vw, 30px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -.9px;
+}
+#sannzyOrderModal .ss-order-subtitle {
+  max-width: 340px;
+  margin: 10px 0 0;
+  color: #687d99;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#sannzyOrderModal .ss-order-list {
+  display: grid;
+  gap: 11px;
+}
+#sannzyOrderModal .ss-order-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 13px;
+  min-height: 78px;
+  padding: 13px 15px;
+  border: 1px solid #d8e7fb;
+  border-radius: 17px;
+  color: #142a47;
+  background: rgba(255, 255, 255, .92);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(16, 50, 91, .025);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+#sannzyOrderModal .ss-order-option:hover {
+  transform: translateY(-2px);
+  border-color: #8dbbfa;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, .10);
+}
+#sannzyOrderModal .ss-order-icon {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border: 1px solid #d7e8ff;
+  border-radius: 14px;
+  color: #2563eb;
+  background: #edf5ff;
+}
+#sannzyOrderModal .ss-order-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sannzyOrderModal .ss-order-copy { min-width: 0; }
+#sannzyOrderModal .ss-order-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #132947;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 850;
+}
+#sannzyOrderModal .ss-order-copy small {
+  display: block;
+  color: #7185a0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#sannzyOrderModal .ss-order-arrow {
+  color: #8aa6c9;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform .2s ease, color .2s ease;
+}
+#sannzyOrderModal .ss-order-option:hover .ss-order-arrow {
+  color: #2563eb;
+  transform: translateX(3px);
+}
+#sannzyOrderModal .ss-order-option.primary {
+  border-color: #2563eb;
+  color: #fff;
+  background: linear-gradient(120deg, #3986f6 0%, #2563eb 54%, #1748b5 100%);
+  box-shadow: 0 12px 27px rgba(37, 99, 235, .24), inset 0 1px 0 rgba(255,255,255,.24);
+}
+#sannzyOrderModal .ss-order-option.primary:hover {
+  border-color: #1748b5;
+  background: linear-gradient(120deg, #4a94ff 0%, #2868e8 54%, #1748b5 100%);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, .3);
+}
+#sannzyOrderModal .ss-order-option.primary .ss-order-icon {
+  border-color: rgba(255,255,255,.22);
+  color: #fff;
+  background: rgba(255,255,255,.16);
+}
+#sannzyOrderModal .ss-order-option.primary .ss-order-copy strong,
+#sannzyOrderModal .ss-order-option.primary .ss-order-copy small,
+#sannzyOrderModal .ss-order-option.primary .ss-order-arrow { color: #fff; }
+#sannzyOrderModal .ss-order-option.primary .ss-order-copy small { color: #e2edff; }
+#sannzyOrderModal .ss-order-option.primary .ss-order-arrow { opacity: .9; }
+#sannzyOrderModal .ss-order-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 17px 0 0;
+  color: #7a8da7;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+#sannzyOrderModal .ss-order-footnote span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #22c58b;
+  box-shadow: 0 0 0 4px rgba(34, 197, 139, .1);
+}
+body.ss-order-modal-open { overflow: hidden; }
+@media (max-width: 520px) {
+  #sannzyOrderModal { padding: 12px; }
+  #sannzyOrderModal .ss-order-dialog {
+    width: 100%;
+    max-height: 92vh;
+    padding: 25px 17px 19px;
+    border-radius: 23px;
+  }
+  #sannzyOrderModal .ss-order-close { top: 11px; right: 11px; width: 35px; height: 35px; }
+  #sannzyOrderModal .ss-order-brand { padding: 4px 18px 19px; }
+  #sannzyOrderModal .ss-order-mark { width: 63px; height: 63px; border-radius: 20px; font-size: 22px; }
+  #sannzyOrderModal .ss-order-mark::after { border-radius: 14px; }
+  #sannzyOrderModal .ss-order-title { font-size: 25px; }
+  #sannzyOrderModal .ss-order-subtitle { font-size: 13px; }
+  #sannzyOrderModal .ss-order-list { gap: 9px; }
+  #sannzyOrderModal .ss-order-option { grid-template-columns: 43px minmax(0, 1fr) 16px; gap: 10px; min-height: 71px; padding: 11px; border-radius: 15px; }
+  #sannzyOrderModal .ss-order-icon { width: 42px; height: 42px; border-radius: 12px; }
+  #sannzyOrderModal .ss-order-copy strong { font-size: 14px; }
+  #sannzyOrderModal .ss-order-copy small { font-size: 11px; }
+  #sannzyOrderModal .ss-order-arrow { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sannzyOrderModal,
+  #sannzyOrderModal .ss-order-dialog,
+  #sannzyOrderModal .ss-order-option,
+  #sannzyOrderModal .ss-order-arrow { transition: none !important; }
+}
+
+
+/* Popup service destinations: keep card headings clear of the sticky/fixed header. */
+#ss-domain-order,
+#ss-wa-bot-service,
+#sosmed,
+#reseller { scroll-margin-top: 112px; }
+
+
+
+/* =========================================================
+   SANNZY STORE — FINAL LAYOUT & ACCESSIBILITY REFINEMENT
+   Menyamakan ritme, grid, keterbacaan, dan responsivitas.
+   ========================================================= */
+:root {
+  --ss-content-width: 1320px;
+  --ss-section-space: clamp(58px, 6.8vw, 94px);
+  --ss-card-radius: 20px;
+  --ss-focus-ring: 0 0 0 3px rgba(96, 165, 250, .36);
+}
+
+html { scroll-padding-top: 105px; }
+section[id] { scroll-margin-top: 112px; }
+body { overflow-x: clip; }
+.container { width: min(var(--ss-content-width), calc(100% - 48px)); }
+.section { padding-block: var(--ss-section-space); }
+.section-head {
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+  gap: clamp(22px, 3.5vw, 48px);
+  align-items: end;
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+}
+.section-head > *, .hero-grid > *, .contact-grid > *, .faq-grid > * { min-width: 0; }
+.section-head h2, .why h2, .contact h2, .faq-grid h2 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.section-head p, .hero p, .ss-card-copy, .ss-social-card p, .ss-reseller-card > p {
+  text-wrap: pretty;
+}
+
+/* Consistent surface, border and hover language across the site. */
+.stat-card, .panel, .product, .ss-social-card, .ss-business-card,
+.ss-reseller-card, .contact-panel, .testimonial-item {
+  border-radius: var(--ss-card-radius);
+}
+.stat-card, .panel, .product, .ss-social-card, .ss-business-card,
+.ss-reseller-card, .contact-card, .quick-link, .feature,
+.ss-order-option, .btn {
+  min-width: 0;
+}
+.btn {
+  min-height: 46px;
+  gap: 8px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, .menu:focus-visible, .language-switch:focus-visible,
+.mobile-language:focus-visible, .music-btn:focus-visible,
+#backTop:focus-visible, .quick-link:focus-visible, .contact-card:focus-visible,
+.ss-order-option:focus-visible, .ss-order-close:focus-visible {
+  outline: none;
+  box-shadow: var(--ss-focus-ring);
+}
+
+/* The service overview uses a balanced three-column grid on large screens. */
+#layanan .service-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+#layanan .service {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(22px, 2.1vw, 30px);
+}
+#layanan .service .chips { margin-top: auto; padding-top: 18px; }
+#layanan .service .ss-service-link { margin-top: 18px; }
+#aplikasi .product-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+#aplikasi .product { height: 100%; display: flex; flex-direction: column; padding: 18px; }
+#aplikasi .product-art { min-height: 148px; }
+#aplikasi .product a { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; padding-top: 10px; }
+
+/* Two clear business services: Domain and one consolidated WhatsApp Bot card. */
+#layanan-bisnis .ss-business-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+#layanan-bisnis .ss-domain-card,
+#layanan-bisnis .ss-bot-combined { grid-column: auto; }
+#layanan-bisnis .ss-business-card { padding: clamp(23px, 2.4vw, 32px); }
+#ss-domain-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 48px);
+}
+.ss-domain-main, .ss-domain-order-details { min-width: 0; }
+.ss-domain-main .ss-card-icon { margin-bottom: 17px; }
+.ss-domain-main .ss-card-copy { max-width: 64ch; margin-bottom: 17px; }
+.ss-domain-order-details { display: flex; flex-direction: column; justify-content: center; }
+.ss-domain-order-details .ss-price-box { margin-bottom: 14px; }
+.ss-domain-order-details .ss-card-actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 8px; }
+.ss-domain-order-details .ss-card-actions .btn { width: 100%; }
+#ss-wa-bot-service .ss-card-copy { max-width: 78ch; }
+.ss-bot-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 6px;
+  padding-top: 23px;
+  border-top: 1px solid rgba(96, 165, 250, .2);
+}
+.ss-bot-plan { display: flex; flex-direction: column; min-width: 0; padding-right: 23px; }
+.ss-bot-plan--owner { padding: 0 0 0 23px; border-left: 1px solid rgba(96, 165, 250, .2); }
+.ss-bot-plan-label {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(96, 165, 250, .27);
+  border-radius: 999px;
+  color: #a8d5ff;
+  background: rgba(37, 99, 235, .12);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.ss-bot-plan h4 { margin: 6px 0 10px; color: #f1f7ff; font-size: 18px; line-height: 1.3; letter-spacing: -.35px; text-wrap: balance; }
+.ss-bot-plan-copy { margin: 0 0 15px; color: #aebfd4; font-size: 12px; line-height: 1.7; }
+.ss-bot-plan .ss-price-box { margin-bottom: 17px; padding: 14px; }
+.ss-bot-plan .ss-price-box strong { font-size: clamp(19px, 1.7vw, 23px); }
+.ss-bot-plan .ss-check-list { margin-bottom: 18px; }
+.ss-bot-plan .ss-check-list li { font-size: 12px; }
+.ss-bot-plan .ss-card-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+.ss-bot-plan .ss-card-actions .btn { width: 100%; flex: initial; }
+.ss-bot-plan .ss-footnote { margin-top: 12px; }
+
+/* Social media, reseller, testimonials and contact all align to the same grid rhythm. */
+#sosmed .ss-social-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+#reseller .ss-reseller-grid { gap: 22px; }
+#testimoni .testimonial-grid { gap: 17px; }
+#contact .contact-grid { gap: clamp(24px, 4vw, 48px); }
+#contact .contact-card { min-width: 0; }
+
+/* Refined order modal: it appears instantly after the existing intro, with no new entry animation. */
+#sannzyOrderModal,
+#sannzyOrderModal.is-open,
+#sannzyOrderModal .ss-order-dialog,
+#sannzyOrderModal.is-open .ss-order-dialog {
+  animation: none !important;
+  transition: none !important;
+}
+#sannzyOrderModal .ss-order-list { overscroll-behavior: contain; }
+#sannzyOrderModal .ss-order-option { transform: none; }
+#sannzyOrderModal .ss-order-option:hover { transform: none; }
+#sannzyOrderModal .ss-order-option:active { background-color: #eff6ff; }
+#sannzyOrderModal .ss-order-option.primary:active { background: linear-gradient(120deg, #3986f6, #1748b5); }
+
+/* Sticky mobile navigation and floating controls must not cover page content. */
+.mobile-menu { max-height: min(72vh, 620px); overflow-y: auto; overscroll-behavior: contain; }
+.music-player { max-width: calc(100vw - 24px); }
+#backTop { border-color: rgba(96, 165, 250, .38) !important; background: #0b2341 !important; }
+.music-player { width: 228px; padding: 10px 12px; right: 18px; bottom: 18px; }
+.music-icon { width: 36px; height: 36px; font-size: 17px; }
+.music-info b { font-size: 11px; }
+.music-info small { font-size: 9px; }
+.music-btn { width: 32px; height: 32px; flex: 0 0 32px; }
+.music-bar { margin-top: 7px; }
+#sannzyOrderModal .ss-order-dialog { scrollbar-width: thin; scrollbar-color: #9abbe6 transparent; }
+#sannzyOrderModal .ss-order-dialog::-webkit-scrollbar { width: 6px; }
+#sannzyOrderModal .ss-order-dialog::-webkit-scrollbar-thumb { border-radius: 99px; background: #9abbe6; }
+
+@media (max-width: 1120px) {
+  .container { width: min(var(--ss-content-width), calc(100% - 40px)); }
+  #layanan .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #aplikasi .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #sosmed .ss-social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #sosmed .ss-social-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .container { width: calc(100% - 36px); }
+  .section { padding-block: clamp(54px, 8vw, 72px); }
+  .section-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #layanan-bisnis .ss-business-grid { grid-template-columns: minmax(0, 1fr); }
+  #layanan-bisnis .ss-domain-card, #layanan-bisnis .ss-bot-combined { grid-column: auto; }
+  #ss-domain-order { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .hero-grid { gap: 26px; }
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 86px; }
+  section[id] { scroll-margin-top: 88px; }
+  .container { width: calc(100% - 30px); }
+  .section { padding-block: 55px; }
+  .section-head { margin-bottom: 25px; }
+  .section-head p { font-size: 14px; line-height: 1.75; }
+  #layanan .service-grid, #aplikasi .product-grid,
+  #sosmed .ss-social-grid, #layanan-bisnis .ss-business-grid,
+  #reseller .ss-reseller-grid { grid-template-columns: minmax(0, 1fr); }
+  #sosmed .ss-social-card:last-child { grid-column: auto; }
+  #layanan .service { padding: 23px 20px; }
+  #aplikasi .product-art { height: 138px; min-height: 138px; }
+  .ss-bot-plans { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ss-bot-plan { padding: 0; }
+  .ss-bot-plan--owner { padding: 20px 0 0; border-left: 0; border-top: 1px solid rgba(96, 165, 250, .2); }
+  .ss-bot-plan h4 { font-size: 19px; }
+  .ss-card-actions { grid-template-columns: minmax(0, 1fr); }
+  .ss-card-actions .btn { width: 100%; }
+  .music-player {
+    width: auto; max-width: none; padding: 7px;
+    right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 999px;
+  }
+  .music-row { gap: 7px; }
+  .music-info, .music-bar { display: none; }
+  .music-icon { width: 35px; height: 35px; }
+  .music-btn { width: 35px; height: 35px; flex-basis: 35px; }
+  #backTop { right: 12px !important; bottom: 68px !important; width: 39px !important; height: 39px !important; }
+}
+@media (max-width: 420px) {
+  .container { width: calc(100% - 26px); }
+  #sannzyOrderModal { padding: 8px; }
+  #sannzyOrderModal .ss-order-dialog { max-height: 95dvh; padding: 17px 12px 12px; border-radius: 20px; }
+  #sannzyOrderModal .ss-order-close { top: 8px; right: 8px; width: 31px; height: 31px; font-size: 20px; }
+  #sannzyOrderModal .ss-order-brand { padding: 2px 9px 12px; }
+  #sannzyOrderModal .ss-order-mark { width: 50px; height: 50px; margin-bottom: 8px; border-radius: 16px; font-size: 18px; }
+  #sannzyOrderModal .ss-order-mark::after { inset: 4px; border-radius: 11px; }
+  #sannzyOrderModal .ss-order-wordmark { margin-bottom: 4px; font-size: 9px; }
+  #sannzyOrderModal .ss-order-title { font-size: 22px; }
+  #sannzyOrderModal .ss-order-subtitle { margin-top: 6px; font-size: 12px; line-height: 1.45; }
+  #sannzyOrderModal .ss-order-list { gap: 6px; }
+  #sannzyOrderModal .ss-order-option { grid-template-columns: 36px minmax(0, 1fr) 13px; gap: 8px; min-height: 58px; padding: 8px; border-radius: 13px; }
+  #sannzyOrderModal .ss-order-icon { width: 35px; height: 35px; border-radius: 10px; }
+  #sannzyOrderModal .ss-order-copy strong { margin-bottom: 2px; font-size: 12.5px; }
+  #sannzyOrderModal .ss-order-copy small { font-size: 10px; line-height: 1.3; }
+  #sannzyOrderModal .ss-order-arrow { font-size: 19px; }
+  #sannzyOrderModal .ss-order-footnote { margin-top: 11px; font-size: 10px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { padding: 20px 15px; }
+  .stat-card strong { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .ss-social-card, .ss-business-card, .ss-reseller-card,
+  .testimonial-item, .ss-order-option, .ss-order-option:hover {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 
@@ -2669,6 +3354,63 @@ body.sannzy-intro-active .music-player {
   <button type="button" class="intro-enter" id="sannzyIntroEnter">
     Masuk ke Website <span aria-hidden="true">→</span>
   </button>
+</div>
+
+<!-- POPUP PILIHAN ORDER SANNZY STORE: muncul setelah intro selesai -->
+<div id="sannzyOrderModal" aria-hidden="true">
+  <div class="ss-order-backdrop" data-ss-order-close="true" aria-hidden="true" style="position:absolute;inset:0"></div>
+  <section class="ss-order-dialog" role="dialog" aria-modal="true" aria-labelledby="ssOrderTitle" aria-describedby="ssOrderSubtitle">
+    <button type="button" class="ss-order-close" id="ssOrderClose" aria-label="Tutup pilihan order">×</button>
+    <div class="ss-order-brand">
+      <div class="ss-order-mark" aria-hidden="true">SS</div>
+      <p class="ss-order-wordmark">SANNZY <span>STORE</span></p>
+      <h2 class="ss-order-title" id="ssOrderTitle">Mau cari layanan apa?</h2>
+      <p class="ss-order-subtitle" id="ssOrderSubtitle">Pilih layanan Sannzy Store yang kamu butuhkan, dari order produk sampai reseller dan sewa bot.</p>
+    </div>
+    <nav class="ss-order-list" aria-label="Pilihan layanan Sannzy Store">
+      <a class="ss-order-option primary" href="https://order.sannzy.my.id/" target="_self" rel="noopener noreferrer" data-link="auto-order">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg></span>
+        <span class="ss-order-copy"><strong>Auto Order Website</strong><small>Lihat katalog dan pesan secara mandiri</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="#sosmed" data-popup-section="true">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 14.4 9l6 .5-4.5 3.8 1.4 5.8-5.3-3.1-5.3 3.1 1.4-5.8-4.5-3.8 6-.5L12 3.5Z"/><path d="M19 3v4M17 5h4"/></svg></span>
+        <span class="ss-order-copy"><strong>Kebutuhan Sosmed</strong><small>Likes, followers, views, dan plays</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="#reseller" data-popup-section="true">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M17 11a4 4 0 0 0 0-8M22 20v-1.5a4 4 0 0 0-3-3.87"/></svg></span>
+        <span class="ss-order-copy"><strong>Open Reseller</strong><small>Pilih Paid Reseller atau Free Reseller</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="#ss-domain-order" data-popup-section="true">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="ss-order-copy"><strong>Pesan Domain Website</strong><small>Mulai Rp25.000/tahun · cek ekstensi yang tersedia</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="#ss-wa-bot-service" data-popup-section="true">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0V8Z"/><path d="M5 10H3v2a9 9 0 0 0 18 0v-2h-2M12 2v2M10 20v2h4v-2"/><path d="m17 3 1.2 2.3L21 5.7l-2 1.9.5 2.8L17 9.1l-2.5 1.3.5-2.8-2-1.9 2.8-.4L17 3Z"/></svg></span>
+        <span class="ss-order-copy"><strong>Bot WhatsApp: Sewa &amp; Owner</strong><small>Untuk grup sendiri atau kelola sewa ke banyak grup</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="https://t.me/SannzyBot" target="_blank" rel="noopener noreferrer" data-link="telegram">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z"/><path d="m10.2 13.8 5.1-5.1"/></svg></span>
+        <span class="ss-order-copy"><strong>SannzyBot Telegram</strong><small>Order praktis langsung melalui bot</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="https://wa.me/628889868505" target="_blank" rel="noopener noreferrer">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z"/><path d="M8.5 8.2c.3-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.4.7 1.1 1.5 1.9 1.9.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .5-.2 1.2-.7 1.6-.5.5-1.3.7-2.1.5-1-.3-2.2-.9-3.4-2-1.1-1.1-2-2.6-2.2-3.5-.2-.8.1-1.5.5-2Z"/></svg></span>
+        <span class="ss-order-copy"><strong>Chat Admin WhatsApp</strong><small>Tanya stok, paket, atau minta bantuan</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="ss-order-option" href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">
+        <span class="ss-order-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+        <span class="ss-order-copy"><strong>Instagram Sannzy Store</strong><small>@sannzystore_ · promo dan info terbaru</small></span>
+        <span class="ss-order-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+    <p class="ss-order-footnote"><span aria-hidden="true"></span>Pastikan stok dan ketentuan produk sebelum pembayaran.</p>
+  </section>
 </div>
 
 <!-- BACKGROUND SANNZY STORE -->
@@ -2728,6 +3470,9 @@ body.sannzy-intro-active .music-player {
     <nav class="nav-links">
       <a href="#layanan">Layanan</a>
       <a href="#aplikasi">Aplikasi</a>
+      <a href="#sosmed">Sosmed</a>
+      <a href="#layanan-bisnis">Domain &amp; Bot</a>
+      <a href="#reseller">Reseller</a>
       <a href="#testimoni">Testimoni</a>
       <a href="#cara-order">Cara Order</a>
       <a href="#keunggulan">Kenapa Sannzy?</a>
@@ -2741,11 +3486,14 @@ body.sannzy-intro-active .music-player {
 </button>
     </nav>
 
-    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="menu" id="menuBtn" type="button" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#layanan">Layanan</a>
     <a href="#aplikasi">Aplikasi</a>
+    <a href="#sosmed">Kebutuhan Sosmed</a>
+    <a href="#layanan-bisnis">Open Order Domain &amp; Sewa Bot</a>
+    <a href="#reseller">Open Reseller</a>
     <a href="#testimoni">Testimoni</a>
     <a href="#cara-order">Cara Order</a>
     <a href="#keunggulan">Kenapa Sannzy?</a>
@@ -2766,8 +3514,8 @@ body.sannzy-intro-active .music-player {
       <div class="hero-logo sannzy-left-logo">
     SANNZY<span>STORE</span>
 </div>
-      <h2>Premium apps & kebutuhan digital, <span>lebih mudah</span> dan praktis.</h2>
-      <p>Temukan berbagai aplikasi premium untuk streaming, design, AI, produktivitas, editing, hingga kebutuhan social media dalam satu tempat.</p>
+      <h2>Aplikasi premium &amp; kebutuhan digital, <span>semua lebih mudah</span>.</h2>
+      <p>Temukan aplikasi premium, layanan social media boost, open order domain, sewa bot WhatsApp, dan kesempatan menjadi reseller dalam satu tempat.</p>
 
       <div class="actions">
         <a class="btn btn-primary" href="https://order.sannzy.my.id/" target="_self" rel="noopener noreferrer" data-link="auto-order">⚡ Auto Order</a>
@@ -2849,23 +3597,17 @@ body.sannzy-intro-active .music-player {
           <span>Pulsa</span><span>Voucher</span><span>VPN</span><span>Duolingo</span>
         </div>
       </article>
-    </div>
-          <article class="panel service">
+      <article class="panel service social-service-preview">
         <div class="icon">↗</div>
-        <h3>Social Media Boost</h3>
-        <p>
-          Berbagai layanan peningkatan engagement untuk kebutuhan akun
-          media sosial dan konten digital.
-        </p>
+        <h3>Kebutuhan Media Sosial</h3>
+        <p>Layanan likes, followers, views, plays, subscriber, dan member untuk berbagai platform. Pilih paket sesuai kebutuhan kontenmu.</p>
         <div class="chips">
-          <span>Instagram Likes</span>
-          <span>Instagram Followers</span>
-          <span>Instagram Views</span>
-          <span>TikTok Likes</span>
-          <span>TikTok Followers</span>
-          <span>TikTok Views</span>
+          <span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Facebook</span>
+          <span>Spotify</span><span>Telegram</span><span>WhatsApp Channel</span>
         </div>
+        <a class="btn btn-secondary ss-service-link" href="#sosmed">Lihat Layanan Sosmed ↗</a>
       </article>
+    </div>
   </div>
 </section>
 
@@ -2911,45 +3653,7 @@ body.sannzy-intro-active .music-player {
         <a href="https://order.sannzy.my.id/" target="_self" rel="noopener noreferrer" data-link="auto-order">Lihat di Auto Order ↗</a>
       </article>
     
-            <!-- SOCIAL MEDIA LIKES -->
-      <article class="product social-product"
-               data-social-category="likes"
-               tabindex="0"
-               aria-label="Buka harga Social Media Likes">
-        <div class="product-art social-like">♥</div>
-        <h3>Social Media Likes</h3>
-        <p>Paket likes untuk berbagai platform</p>
-        <button type="button" class="social-price-button">
-          Lihat Paket & Harga ↗
-        </button>
-      </article>
-
-      <!-- SOCIAL MEDIA FOLLOWERS -->
-      <article class="product social-product"
-               data-social-category="followers"
-               tabindex="0"
-               aria-label="Buka harga Social Media Followers">
-        <div class="product-art social-followers">＋</div>
-        <h3>Social Media Followers</h3>
-        <p>Paket followers dan subscriber</p>
-        <button type="button" class="social-price-button">
-          Lihat Paket & Harga ↗
-        </button>
-      </article>
-
-      <!-- SOCIAL MEDIA VIEWS -->
-      <article class="product social-product"
-               data-social-category="views"
-               tabindex="0"
-               aria-label="Buka harga Social Media Views">
-        <div class="product-art social-views">◉</div>
-        <h3>Social Media Views</h3>
-        <p>Paket views dan plays untuk konten</p>
-        <button type="button" class="social-price-button">
-          Lihat Paket & Harga ↗
-        </button>
-      </article>
-
+         
     </div>
   </div>
 </section>
@@ -3009,6 +3713,174 @@ body.sannzy-intro-active .music-player {
 
   </section>
 </div>
+
+<!-- SOCIAL MEDIA BOOST — visible service showcase -->
+<section id="sosmed" class="section ss-social-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="label">03 — SOCIAL MEDIA BOOST</div>
+        <h2>Konten lebih ramai, kebutuhan sosmed lebih mudah.</h2>
+      </div>
+      <p class="ss-social-intro">Sannzy Store juga melayani kebutuhan engagement media sosial. Pilih kategori untuk melihat contoh paket yang tersedia, lalu lanjutkan pemesanan melalui WhatsApp admin.</p>
+    </div>
+
+    <div class="ss-platform-strip" aria-label="Platform yang didukung">
+      <span>◎ Instagram</span><span>♪ TikTok</span><span>▶ YouTube</span><span>f Facebook</span>
+      <span>♫ Spotify</span><span>➤ Telegram</span><span>◉ WhatsApp Channel</span>
+    </div>
+
+    <div class="ss-social-grid">
+      <article class="ss-social-card ss-social-likes">
+        <div class="ss-social-top"><span class="ss-social-symbol">♥</span><span class="ss-social-badge">ENGAGEMENT</span></div>
+        <h3>Likes &amp; Reactions</h3>
+        <p>Tampilkan interaksi pada konten melalui paket likes dan reactions yang tersedia per platform.</p>
+        <ul><li>Instagram &amp; TikTok likes</li><li>YouTube likes</li><li>WhatsApp Channel reactions</li></ul>
+        <button type="button" class="btn btn-primary" data-open-social-category="likes">Lihat Paket Likes ↗</button>
+      </article>
+
+      <article class="ss-social-card ss-social-followers">
+        <div class="ss-social-top"><span class="ss-social-symbol">＋</span><span class="ss-social-badge">COMMUNITY</span></div>
+        <h3>Followers, Member &amp; Subscriber</h3>
+        <p>Pilih paket pertumbuhan akun atau komunitas sesuai platform dan tipe layanan yang tersedia.</p>
+        <ul><li>Followers Instagram &amp; TikTok</li><li>Facebook followers</li><li>Telegram members &amp; channel subscribers</li></ul>
+        <button type="button" class="btn btn-primary" data-open-social-category="followers">Lihat Paket Followers ↗</button>
+      </article>
+
+      <article class="ss-social-card ss-social-views">
+        <div class="ss-social-top"><span class="ss-social-symbol">◉</span><span class="ss-social-badge">REACH</span></div>
+        <h3>Views &amp; Plays</h3>
+        <p>Temukan paket views video, views postingan, atau plays untuk konten audio sesuai katalog.</p>
+        <ul><li>TikTok &amp; Instagram views</li><li>Facebook video views</li><li>Spotify plays &amp; Telegram post views</li></ul>
+        <button type="button" class="btn btn-primary" data-open-social-category="views">Lihat Paket Views ↗</button>
+      </article>
+    </div>
+
+    <div class="ss-social-note"><span class="ss-note-icon">i</span><p><strong>Info penting:</strong> paket, ketersediaan, metode refill, dan harga dapat berbeda menurut platform. Baca ketentuan setiap paket sebelum order. Jangan pernah memberikan password atau kode OTP akun.</p><a href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">Tanya melalui DM Instagram ↗</a></div>
+  </div>
+</section>
+
+<!-- OPEN ORDER DOMAIN & SEWA BOT WHATSAPP -->
+<section id="layanan-bisnis" class="section ss-business-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="label">04 — DOMAIN &amp; WHATSAPP BOT</div>
+        <h2>Punya domain sendiri atau kelola bot WhatsApp-mu.</h2>
+      </div>
+      <p>Selain kebutuhan aplikasi dan sosmed, Sannzy Store membuka pemesanan domain tahunan serta layanan sewa bot WhatsApp untuk penggunaan reguler maupun peluang reseller bot.</p>
+    </div>
+
+    <div class="ss-business-grid">
+      <article id="ss-domain-order" class="ss-business-card ss-domain-card">
+        <div class="ss-domain-main">
+          <div class="ss-card-icon" aria-hidden="true">⌘</div>
+          <span class="ss-card-kicker">OPEN ORDER · DOMAIN</span>
+          <h3>Pesan Domain Website</h3>
+          <p class="ss-card-copy">Cari nama domain yang cocok untuk toko, portofolio, komunitas, atau proyek website. Harga mulai Rp25.000/tahun, bergantung pada ekstensi dan ketersediaan domain.</p>
+          <div class="ss-domain-tags"><span>.my.id</span><span>.com</span><span>.id</span><span>dan lainnya*</span></div>
+        </div>
+        <div class="ss-domain-order-details">
+          <div class="ss-price-box"><small>Mulai dari</small><strong>Rp25.000/tahun</strong><span>Harga akhir bergantung pada ekstensi dan ketersediaan domain.</span></div>
+          <div class="ss-card-actions">
+            <a class="btn btn-primary" href="https://wa.me/628889868505?text=Halo%20Admin%20Sannzy%20Store%2C%20saya%20ingin%20open%20order%20domain.%0ANama%20domain%20yang%20diinginkan%3A%20...%0AEkstensi%3A%20...%0AMohon%20info%20ketersediaan%20dan%20harga%20per%20tahun." target="_blank" rel="noopener noreferrer">Tanya via WhatsApp ↗</a>
+            <a class="btn btn-secondary" href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">DM Instagram ↗</a>
+          </div>
+          <small class="ss-footnote">*Ekstensi mengikuti ketersediaan registrar dan ketentuan pendaftaran.</small>
+        </div>
+      </article>
+
+      <article id="ss-wa-bot-service" class="ss-business-card ss-bot-card ss-bot-combined">
+        <div class="ss-card-icon" aria-hidden="true">⌁</div>
+        <span class="ss-card-kicker">LAYANAN BOT · SEWA &amp; OWNER</span>
+        <h3>Layanan Bot WhatsApp</h3>
+        <p class="ss-card-copy">Pilih layanan sesuai kebutuhanmu: gunakan bot untuk grup sendiri dengan biaya bulanan, atau tanyakan paket owner untuk mengelola penyewaan bot ke banyak grup.</p>
+
+        <div class="ss-bot-plans" aria-label="Pilihan layanan Bot WhatsApp">
+          <div class="ss-bot-plan ss-bot-plan--regular">
+            <span class="ss-bot-plan-label">PAKET 01 · REGULER</span>
+            <h4>Sewa Bot untuk Grup Sendiri</h4>
+            <p class="ss-bot-plan-copy">Untuk grup yang ingin menggunakan fitur bot tanpa perlu mengelola server secara mandiri. Fitur dan ketentuan grup dikonfirmasi saat aktivasi.</p>
+            <div class="ss-price-box ss-price-box-featured">
+              <small>Biaya sewa</small>
+              <strong>Rp8.000 <em>/ bulan</em></strong>
+              <span>Perpanjangan mengikuti masa sewa yang disepakati.</span>
+            </div>
+            <ul class="ss-check-list">
+              <li>Aktivasi masa sewa sesuai paket</li>
+              <li>Pemeriksaan sisa masa aktif sewa</li>
+              <li>Bantuan admin untuk proses awal</li>
+            </ul>
+            <div class="ss-card-actions">
+              <a class="btn btn-primary" href="https://wa.me/628889868505?text=Halo%20Admin%20Sannzy%20Store%2C%20saya%20ingin%20sewa%20bot%20WhatsApp%20reguler%20Rp8.000%2Fbulan.%20Mohon%20info%20fitur%20dan%20cara%20aktivasi." target="_blank" rel="noopener noreferrer">Tanya Sewa Reguler ↗</a>
+            </div>
+          </div>
+
+          <div class="ss-bot-plan ss-bot-plan--owner">
+            <span class="ss-bot-plan-label">PAKET 02 · OWNER / RESELLER</span>
+            <h4>Kelola Sewa Bot ke Banyak Grup</h4>
+            <p class="ss-bot-plan-copy">Untuk kamu yang ingin menyewakan bot kembali ke pelanggan. Harga jual sewa dapat kamu tentukan sendiri sesuai paket dan ketentuan yang diberikan.</p>
+            <div class="ss-price-box">
+              <small>Harga paket owner</small>
+              <strong>Hubungi Admin</strong>
+              <span>Harga, kuota grup, dan hak akses dikonfirmasi sebelum bergabung.</span>
+            </div>
+            <ul class="ss-check-list">
+              <li>Kelola penyewaan untuk beberapa grup sesuai kapasitas paket</li>
+              <li>Tentukan harga sewa kepada pelangganmu sendiri</li>
+              <li>Pantau masa sewa sesuai fitur paket yang tersedia</li>
+            </ul>
+            <div class="ss-card-actions">
+              <a class="btn btn-primary" href="https://wa.me/628889868505?text=Halo%20Admin%20Sannzy%20Store%2C%20saya%20tertarik%20paket%20owner%20bot%20WhatsApp%20untuk%20disewakan%20kembali%20ke%20banyak%20grup.%20Mohon%20info%20harga%2C%20fitur%2C%20dan%20ketentuannya." target="_blank" rel="noopener noreferrer">Tanya Paket Owner ↗</a>
+              <a class="btn btn-secondary" href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">DM Instagram ↗</a>
+            </div>
+            <small class="ss-footnote">Pendapatan tidak dijamin; hasil bergantung pada jumlah pelanggan, harga sewa, serta biaya pengelolaan.</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN RESELLER: PAID & FREE -->
+<section id="reseller" class="section ss-reseller-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="label">05 — OPEN RESELLER</div>
+        <h2>Mulai jualan bersama Sannzy Store.</h2>
+      </div>
+      <p>Pilih model reseller yang sesuai dengan rencana kamu: mulai gratis dengan harga khusus reseller, atau pilih paid reseller untuk akses stok dengan harga modal.</p>
+    </div>
+
+    <div class="ss-reseller-grid">
+      <article class="ss-reseller-card ss-reseller-paid">
+        <div class="ss-reseller-head"><div><span class="ss-card-kicker">UNTUK YANG SERIUS BERJUALAN</span><h3>Paid Reseller</h3></div><span class="ss-reseller-mark">♛</span></div>
+        <p>Dapatkan stok dengan harga modal, tanpa markup keuntungan dari owner pada harga produk. Kamu bebas menentukan harga jual sesuai strategi sendiri.</p>
+        <div class="ss-price-box"><small>Ketentuan akses</small><strong>Tanya Admin</strong><span>Detail biaya atau syarat bergabung dijelaskan sebelum daftar.</span></div>
+        <ul class="ss-check-list"><li>Harga modal produk tanpa markup dari owner</li><li>Potensi selisih harga jual menjadi milik reseller</li><li>Akses stok dan kategori produk lebih lengkap sesuai ketentuan</li><li>Info update produk dan promo</li><li>Dukungan owner ketika mengalami kendala</li></ul>
+        <div class="ss-product-tags"><span>Aplikasi Premium</span><span>Social Media</span><span>Top Up Game</span><span>Pulsa &amp; E-Money</span><span>Voucher</span></div>
+        <div class="ss-card-actions">
+          <a class="btn btn-primary" href="https://wa.me/628889868505?text=Halo%20Admin%20Sannzy%20Store%2C%20saya%20ingin%20mendaftar%20Paid%20Reseller.%20Mohon%20info%20ketentuan%20dan%20cara%20bergabung." target="_blank" rel="noopener noreferrer">Daftar Paid Reseller ↗</a>
+          <a class="btn btn-secondary" href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">DM Instagram ↗</a>
+        </div>
+      </article>
+
+      <article class="ss-reseller-card ss-reseller-free">
+        <div class="ss-reseller-head"><div><span class="ss-card-kicker">COCOK UNTUK PEMULA</span><h3>Free Reseller</h3></div><span class="ss-reseller-mark">✦</span></div>
+        <p>Mulai tanpa biaya pendaftaran dan dapatkan harga khusus reseller yang lebih murah daripada harga normal customer Sannzy Store.</p>
+        <div class="ss-price-box ss-price-box-featured"><small>Biaya join</small><strong>Gratis</strong><span>Pilih produk yang tersedia untuk reseller gratis.</span></div>
+        <ul class="ss-check-list"><li>Tidak ada biaya pendaftaran</li><li>Harga khusus lebih rendah dari harga normal customer</li><li>Cocok untuk mencoba berjualan secara bertahap</li><li>Proses order dibantu admin</li><li>Garansi mengikuti ketentuan masing-masing produk</li></ul>
+        <div class="ss-product-tags"><span>Aplikasi Premium</span><span>Social Media</span><span>Top Up Game</span><span>Pulsa &amp; Voucher</span></div>
+        <div class="ss-card-actions">
+          <a class="btn btn-primary" href="https://wa.me/628889868505?text=Halo%20Admin%20Sannzy%20Store%2C%20saya%20ingin%20bergabung%20sebagai%20Free%20Reseller.%20Mohon%20arahan%20untuk%20daftar." target="_blank" rel="noopener noreferrer">Daftar Free Reseller ↗</a>
+          <a class="btn btn-secondary" href="https://www.instagram.com/sannzystore_/" target="_blank" rel="noopener noreferrer" data-link="instagram">DM Instagram ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="ss-reseller-note"><strong>Catatan:</strong> harga produk, biaya akses Paid Reseller, cakupan katalog, stok, dan ketentuan garansi perlu dikonfirmasi ke admin sebelum transaksi. Keuntungan reseller bergantung pada harga jual, modal, dan biaya yang berlaku.</div>
+  </div>
+</section>
 
 <!-- CARA ORDER & KLAIM GARANSI -->
 <section id="cara-order" class="section order-warranty-section">
@@ -3102,7 +3974,7 @@ body.sannzy-intro-active .music-player {
 
     <div class="section-head">
       <div>
-        <div class="label">03 — CUSTOMER TESTIMONIALS</div>
+        <div class="label">06 — CUSTOMER TESTIMONIALS</div>
         <h2>Dipercaya customer, dibuktikan lewat testimoni.</h2>
       </div>
 
@@ -3127,7 +3999,7 @@ body.sannzy-intro-active .music-player {
 <section id="keunggulan" class="section">
   <div class="container why-grid">
     <div class="panel why">
-      <div class="label">03 — WHY SANNZY STORE</div>
+      <div class="label">07 — WHY SANNZY STORE</div>
       <h2>Belanja digital tanpa ribet.</h2>
       <p>Temukan produk premium dengan jalur order yang mudah dan pilihan kategori yang lengkap.</p>
 
@@ -3159,7 +4031,7 @@ body.sannzy-intro-active .music-player {
 
 <section class="section trust-section" id="percaya">
   <div class="container trust-wrap">
-    <div class="label">04 — WHY TRUST US</div>
+    <div class="label">08 — WHY TRUST US</div>
     <h2 class="trust-title">KENAPA PERCAYA SANNZY STORE</h2>
     <p class="trust-copy">
       Kami hadir untuk membantu kebutuhan aplikasi premium dan produk digital dengan proses order
@@ -3197,7 +4069,7 @@ body.sannzy-intro-active .music-player {
     <div class="panel contact-panel">
       <div class="contact-grid">
         <div>
-          <div class="label">05 — STAY CONNECTED</div>
+          <div class="label">09 — STAY CONNECTED</div>
           <h2>Hubungi dan temukan Sannzy Store.</h2>
           <p>Ikuti kanal resmi untuk update produk, stok, promo, dan informasi terbaru.</p>
           <a class="btn btn-primary" href="https://order.sannzy.my.id/" target="_self" rel="noopener noreferrer" data-link="auto-order">⚡ Order Sekarang</a>
@@ -3279,6 +4151,21 @@ body.sannzy-intro-active .music-player {
           yang diinginkan supaya admin dapat membantu menjelaskan pilihan yang tersedia.
         </div>
       </details>
+
+      <details>
+        <summary>Bagaimana cara order domain dan mengetahui harga tahunannya?</summary>
+        <div class="answer-box">Harga pemesanan domain mulai dari <b>Rp25.000/tahun</b>. Harga akhir dapat berbeda sesuai ekstensi dan ketersediaan domain. Hubungi admin melalui WhatsApp atau DM Instagram dengan nama domain yang diinginkan agar ketersediaan dan total biaya dapat dikonfirmasi sebelum pembayaran.</div>
+      </details>
+
+      <details>
+        <summary>Apa perbedaan sewa bot reguler dan paket owner?</summary>
+        <div class="answer-box"><b>Sewa reguler:</b> Rp8.000 per bulan untuk penggunaan sesuai ketentuan paket. <b>Paket owner:</b> ditujukan untuk pihak yang ingin menyewakan bot kembali ke banyak grup, menetapkan harga sewanya sendiri, dan mengelola pelanggan. Harga serta batas kapasitas paket owner harus dikonfirmasi ke admin.</div>
+      </details>
+
+      <details>
+        <summary>Apa bedanya Paid Reseller dan Free Reseller?</summary>
+        <div class="answer-box"><b>Paid Reseller</b> memperoleh stok dengan harga modal tanpa markup keuntungan dari owner pada harga produk, dengan ketentuan akses yang dijelaskan admin. <b>Free Reseller</b> tidak dikenai biaya pendaftaran dan mendapat harga reseller lebih murah dari harga normal customer untuk produk yang tersedia. Harga dan stok akhir tetap dikonfirmasi sebelum order.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -3294,6 +4181,9 @@ body.sannzy-intro-active .music-player {
     <div class="footer-links">
       <a href="#layanan">Layanan</a>
       <a href="#aplikasi">Aplikasi</a>
+      <a href="#sosmed">Kebutuhan Sosmed</a>
+      <a href="#layanan-bisnis">Domain &amp; Bot</a>
+      <a href="#reseller">Open Reseller</a>
       <a href="#percaya">Kenapa Sannzy?</a>
       <a href="#contact">Kontak</a>
       <a href="https://order.sannzy.my.id/" target="_self" rel="noopener noreferrer" data-link="auto-order">Auto Order</a>
@@ -3314,7 +4204,7 @@ body.sannzy-intro-active .music-player {
       <b>SANNZY STORE MUSIC</b>
       <small id="musicStatus">Klik ▶ untuk memutar</small>
     </div>
-    <button id="musicBtn" class="music-btn">▶</button>
+    <button id="musicBtn" class="music-btn" type="button" aria-label="Putar atau jeda musik">▶</button>
   </div>
   <div class="music-bar"><span id="musicProgress"></span></div>
 </div>
@@ -3333,11 +4223,15 @@ const musicProgress=document.getElementById("musicProgress");
 const backTop=document.getElementById("backTop");
 
 menuBtn.addEventListener("click",()=>{
-  mobileMenu.classList.toggle("open");
+  const isOpen = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll(".mobile-menu a").forEach(a=>{
-  a.addEventListener("click",()=>mobileMenu.classList.remove("open"));
+  a.addEventListener("click",()=>{
+    mobileMenu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
 });
 
 function musicUI(){
@@ -3438,6 +4332,30 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
     const translations = {
 
         /* =========================
+           ORDER PICKER
+           ========================= */
+
+        '#sannzyOrderModal .ss-order-title': ["Mau cari layanan apa?", "What service do you need?"],
+        '#sannzyOrderModal .ss-order-subtitle': ["Pilih layanan Sannzy Store yang kamu butuhkan, dari order produk sampai reseller dan sewa bot.", "Choose a Sannzy Store service, from product orders to reseller programs and bot rental."],
+        '#sannzyOrderModal .ss-order-option:nth-child(1) strong': ["Auto Order Website", "Auto Order Website"],
+        '#sannzyOrderModal .ss-order-option:nth-child(1) small': ["Lihat katalog dan pesan secara mandiri", "Browse the catalog and order yourself"],
+        '#sannzyOrderModal .ss-order-option:nth-child(2) strong': ["Kebutuhan Sosmed", "Social Media Services"],
+        '#sannzyOrderModal .ss-order-option:nth-child(2) small': ["Likes, followers, views, dan plays", "Likes, followers, views, and plays"],
+        '#sannzyOrderModal .ss-order-option:nth-child(3) strong': ["Open Reseller", "Reseller Program"],
+        '#sannzyOrderModal .ss-order-option:nth-child(3) small': ["Pilih Paid Reseller atau Free Reseller", "Choose Paid Reseller or Free Reseller"],
+        '#sannzyOrderModal .ss-order-option:nth-child(4) strong': ["Pesan Domain Website", "Order a Website Domain"],
+        '#sannzyOrderModal .ss-order-option:nth-child(4) small': ["Mulai Rp25.000/tahun · cek ekstensi yang tersedia", "Starting at Rp25,000/year · check available extensions"],
+        '#sannzyOrderModal .ss-order-option:nth-child(5) strong': ["Bot WhatsApp: Sewa &amp; Owner", "WhatsApp Bot: Rental &amp; Owner"],
+        '#sannzyOrderModal .ss-order-option:nth-child(5) small': ["Untuk grup sendiri atau kelola sewa ke banyak grup", "For your own group or rentals across multiple groups"],
+        '#sannzyOrderModal .ss-order-option:nth-child(6) strong': ["SannzyBot Telegram", "SannzyBot Telegram"],
+        '#sannzyOrderModal .ss-order-option:nth-child(6) small': ["Order praktis langsung melalui bot", "Order conveniently through the bot"],
+        '#sannzyOrderModal .ss-order-option:nth-child(7) strong': ["Chat Admin WhatsApp", "Chat with Admin on WhatsApp"],
+        '#sannzyOrderModal .ss-order-option:nth-child(7) small': ["Tanya stok, paket, atau minta bantuan", "Ask about stock, packages, or get assistance"],
+        '#sannzyOrderModal .ss-order-option:nth-child(8) strong': ["Instagram Sannzy Store", "Sannzy Store Instagram"],
+        '#sannzyOrderModal .ss-order-option:nth-child(8) small': ["@sannzystore_ · promo dan info terbaru", "@sannzystore_ · promotions and updates"],
+        '#sannzyOrderModal .ss-order-footnote': ['<span aria-hidden="true"></span>Pastikan stok dan ketentuan produk sebelum pembayaran.', '<span aria-hidden="true"></span>Check product availability and terms before payment.'],
+
+        /* =========================
            NAVBAR
            ========================= */
 
@@ -3450,6 +4368,10 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
             "Aplikasi",
             "Apps"
         ],
+
+        '.nav-links a[href="#sosmed"]': ["Sosmed", "Social Media"],
+        '.nav-links a[href="#layanan-bisnis"]': ["Domain &amp; Bot", "Domain &amp; Bot"],
+        '.nav-links a[href="#reseller"]': ["Reseller", "Reseller"],
 
         '.nav-links a[href="#keunggulan"]': [
             "Kenapa Sannzy?",
@@ -3486,6 +4408,10 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
             "Apps"
         ],
 
+        '#mobileMenu a[href="#sosmed"]': ["Kebutuhan Sosmed", "Social Media Services"],
+        '#mobileMenu a[href="#layanan-bisnis"]': ["Open Order Domain &amp; Sewa Bot", "Domain Orders &amp; Bot Rental"],
+        '#mobileMenu a[href="#reseller"]': ["Open Reseller", "Reseller Program"],
+
         '#mobileMenu a[href="#keunggulan"]': [
             "Kenapa Sannzy?",
             "Why Sannzy?"
@@ -3512,13 +4438,13 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
            ========================= */
 
         ".hero h2": [
-            "Premium apps & kebutuhan digital, <span>lebih mudah</span> dan praktis.",
-            "Premium apps & digital needs, <span>easier</span> and more practical."
+            "Aplikasi premium &amp; kebutuhan digital, <span>semua lebih mudah</span>.",
+            "Premium apps &amp; digital needs, <span>all made easier</span>."
         ],
 
         ".hero p": [
-            "Temukan berbagai aplikasi premium untuk streaming, design, AI, produktivitas, editing, hingga kebutuhan social media dalam satu tempat.",
-            "Find various premium apps for streaming, design, AI, productivity, editing, and social media needs in one place."
+            "Temukan aplikasi premium, layanan social media boost, open order domain, sewa bot WhatsApp, dan kesempatan menjadi reseller dalam satu tempat.",
+            "Find premium apps, social media boost services, domain orders, WhatsApp bot rentals, and reseller opportunities in one place."
         ],
 
         ".actions .btn-primary": [
@@ -3616,6 +4542,57 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
             "Complete your digital needs with additional services."
         ],
 
+
+        /* =========================
+           NEW BUSINESS SERVICES
+           ========================= */
+        '#sosmed .section-head h2': ["Konten lebih ramai, kebutuhan sosmed lebih mudah.", "Bring more attention to your content."],
+        '#sosmed .section-head p': ["Sannzy Store juga melayani kebutuhan engagement media sosial. Pilih kategori untuk melihat contoh paket yang tersedia, lalu lanjutkan pemesanan melalui WhatsApp admin.", "Sannzy Store also offers social media engagement services. Choose a category to view available package examples and continue through WhatsApp admin."],
+        '#layanan-bisnis .section-head h2': ["Punya domain sendiri atau kelola bot WhatsApp-mu.", "Get your own domain or manage your WhatsApp bot."],
+        '#layanan-bisnis .section-head p': ["Selain kebutuhan aplikasi dan sosmed, Sannzy Store membuka pemesanan domain tahunan serta layanan sewa bot WhatsApp untuk penggunaan reguler maupun peluang reseller bot.", "Beyond apps and social media, Sannzy Store offers annual domain orders and WhatsApp bot rentals for regular use or bot resale opportunities."],
+        '#reseller .section-head h2': ["Mulai jualan bersama Sannzy Store.", "Start selling with Sannzy Store."],
+        '#reseller .section-head p': ["Pilih model reseller yang sesuai dengan rencana kamu: mulai gratis dengan harga khusus reseller, atau pilih paid reseller untuk akses stok dengan harga modal.", "Choose a reseller model that fits your plan: start free with special reseller pricing, or choose paid reseller access to stock at cost price."],
+        '#sosmed .ss-social-card:nth-child(1) h3': ["Likes &amp; Reactions", "Likes &amp; Reactions"],
+        '#sosmed .ss-social-card:nth-child(1) p': ["Tampilkan interaksi pada konten melalui paket likes dan reactions yang tersedia per platform.", "Highlight engagement with likes and reactions packages available by platform."],
+        '#sosmed .ss-social-card:nth-child(2) h3': ["Followers, Member &amp; Subscriber", "Followers, Members &amp; Subscribers"],
+        '#sosmed .ss-social-card:nth-child(2) p': ["Pilih paket pertumbuhan akun atau komunitas sesuai platform dan tipe layanan yang tersedia.", "Choose account or community growth packages based on platform and available service type."],
+        '#sosmed .ss-social-card:nth-child(3) h3': ["Views &amp; Plays", "Views &amp; Plays"],
+        '#sosmed .ss-social-card:nth-child(3) p': ["Temukan paket views video, views postingan, atau plays untuk konten audio sesuai katalog.", "Find video views, post views, or audio plays packages in the catalog."],
+        '#layanan-bisnis .ss-business-card:nth-child(1) h3': ["Pesan Domain Website", "Order a Website Domain"],
+        '#layanan-bisnis .ss-business-card:nth-child(1) .ss-card-copy': ["Cari nama domain yang cocok untuk toko, portofolio, komunitas, atau proyek website. Harga mulai Rp25.000/tahun, bergantung pada ekstensi dan ketersediaan domain.", "Find a domain for your store, portfolio, community, or website project. Pricing starts at Rp25,000/year and depends on the extension and availability."],
+        '#ss-wa-bot-service h3': ["Layanan Bot WhatsApp", "WhatsApp Bot Services"],
+        '#ss-wa-bot-service .ss-card-copy': ["Pilih layanan sesuai kebutuhanmu: gunakan bot untuk grup sendiri dengan biaya bulanan, atau tanyakan paket owner untuk mengelola penyewaan bot ke banyak grup.", "Choose the service that fits your needs: rent a bot for your own group monthly, or ask about an owner plan to manage rentals across multiple groups."],
+        '#ss-wa-bot-service .ss-bot-plan--regular h4': ["Sewa Bot untuk Grup Sendiri", "Bot Rental for Your Own Group"],
+        '#ss-wa-bot-service .ss-bot-plan--owner h4': ["Kelola Sewa Bot ke Banyak Grup", "Manage Bot Rentals for Multiple Groups"],
+        '#ss-wa-bot-service .ss-card-kicker': ["LAYANAN BOT · SEWA &amp; OWNER", "BOT SERVICES · RENTAL &amp; OWNER"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-bot-plan-label': ["PAKET 01 · REGULER", "PLAN 01 · REGULAR"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-bot-plan-label': ["PAKET 02 · OWNER / RESELLER", "PLAN 02 · OWNER / RESELLER"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-bot-plan-copy': ["Untuk grup yang ingin menggunakan fitur bot tanpa perlu mengelola server secara mandiri. Fitur dan ketentuan grup dikonfirmasi saat aktivasi.", "For groups that want to use bot features without managing a server themselves. Features and group terms are confirmed during activation."],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-bot-plan-copy': ["Untuk kamu yang ingin menyewakan bot kembali ke pelanggan. Harga jual sewa dapat kamu tentukan sendiri sesuai paket dan ketentuan yang diberikan.", "For those who want to rent the bot to their own customers. You can set your rental price according to the package and its terms."],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-price-box small': ["Biaya sewa", "Rental fee"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-price-box span': ["Perpanjangan mengikuti masa sewa yang disepakati.", "Renewal follows the agreed rental period."],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-price-box small': ["Harga paket owner", "Owner plan price"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-price-box span': ["Harga, kuota grup, dan hak akses dikonfirmasi sebelum bergabung.", "Price, group quota, and access rights are confirmed before joining."],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-check-list li:nth-child(1)': ["Aktivasi masa sewa sesuai paket", "Rental activation based on the selected plan"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-check-list li:nth-child(2)': ["Pemeriksaan sisa masa aktif sewa", "Check the remaining rental period"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-check-list li:nth-child(3)': ["Bantuan admin untuk proses awal", "Admin assistance during initial setup"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-check-list li:nth-child(1)': ["Kelola penyewaan untuk beberapa grup sesuai kapasitas paket", "Manage rentals for multiple groups within the plan limit"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-check-list li:nth-child(2)': ["Tentukan harga sewa kepada pelangganmu sendiri", "Set your own rental price for your customers"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-check-list li:nth-child(3)': ["Pantau masa sewa sesuai fitur paket yang tersedia", "Track rental periods using the features available in your plan"],
+        '#ss-wa-bot-service .ss-bot-plan--regular .ss-card-actions .btn': ["Tanya Sewa Reguler ↗", "Ask About Regular Rental ↗"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-card-actions .btn:nth-child(1)': ["Tanya Paket Owner ↗", "Ask About Owner Plan ↗"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-card-actions .btn:nth-child(2)': ["DM Instagram ↗", "DM Instagram ↗"],
+        '#ss-wa-bot-service .ss-bot-plan--owner .ss-footnote': ["Pendapatan tidak dijamin; hasil bergantung pada jumlah pelanggan, harga sewa, serta biaya pengelolaan.", "Income is not guaranteed; results depend on customer count, rental prices, and operating costs."],
+        '#ss-domain-order .ss-card-kicker': ["OPEN ORDER · DOMAIN", "DOMAIN OPEN ORDER"],
+        '#ss-domain-order .ss-domain-tags span:last-child': ["dan lainnya*", "and more*"],
+        '#ss-domain-order .ss-domain-order-details .ss-price-box small': ["Mulai dari", "Starting at"],
+        '#ss-domain-order .ss-domain-order-details .ss-price-box strong': ["Rp25.000/tahun", "Rp25,000/year"],
+        '#ss-domain-order .ss-domain-order-details .ss-price-box span': ["Harga akhir bergantung pada ekstensi dan ketersediaan domain.", "Final pricing depends on the domain extension and availability."],
+        '#ss-domain-order .ss-card-actions .btn:nth-child(1)': ["Tanya via WhatsApp ↗", "Ask via WhatsApp ↗"],
+        '#ss-domain-order .ss-card-actions .btn:nth-child(2)': ["DM Instagram ↗", "DM Instagram ↗"],
+        '#ss-domain-order .ss-domain-order-details .ss-footnote': ["*Ekstensi mengikuti ketersediaan registrar dan ketentuan pendaftaran.", "*Extensions depend on registrar availability and registration terms."],
+        '#reseller .ss-reseller-card:nth-child(1) h3': ["Paid Reseller", "Paid Reseller"],
+        '#reseller .ss-reseller-card:nth-child(2) h3': ["Free Reseller", "Free Reseller"],
 
         /* =========================
            PRODUCTS
@@ -3831,6 +4808,16 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
             "Contact the admin through WhatsApp. Include the app name, your needs, and the preferred access type so the admin can explain the available options."
         ],
 
+        ".faq-grid details:nth-child(5) summary": [
+            "Bagaimana cara order domain dan mengetahui harga tahunannya?",
+            "How do I order a domain and check the annual price?"
+        ],
+
+        ".faq-grid details:nth-child(5) .answer-box": [
+            "Harga pemesanan domain mulai dari <b>Rp25.000/tahun</b>. Harga akhir dapat berbeda sesuai ekstensi dan ketersediaan domain. Hubungi admin melalui WhatsApp atau DM Instagram dengan nama domain yang diinginkan agar ketersediaan dan total biaya dapat dikonfirmasi sebelum pembayaran.",
+            "Domain orders start at <b>Rp25,000/year</b>. The final price may vary by extension and availability. Contact the admin through WhatsApp or Instagram DM with your preferred domain name to confirm availability and the total cost before paying."
+        ],
+
 
         /* =========================
            ORDER & WARRANTY SECTION
@@ -4029,6 +5016,26 @@ document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = SAN
 
 
     /* =====================================================
+       PREFERENSI BAHASA — AMAN JIKA LOCAL STORAGE DIBLOKIR
+       ===================================================== */
+
+    function getSavedLanguage() {
+        try {
+            return localStorage.getItem("sannzyLanguage") || "id";
+        } catch (error) {
+            return "id";
+        }
+    }
+
+    function saveLanguage(language) {
+        try {
+            localStorage.setItem("sannzyLanguage", language);
+        } catch (error) {
+            // Website tetap dapat digunakan walaupun penyimpanan browser tidak tersedia.
+        }
+    }
+
+    /* =====================================================
        FUNGSI GANTI BAHASA
        ===================================================== */
 
@@ -4079,10 +5086,7 @@ if (otherLabel) {
         }
 
 
-        localStorage.setItem(
-            "sannzyLanguage",
-            language
-        );
+        saveLanguage(language);
 
     }
 
@@ -4098,9 +5102,7 @@ if (otherLabel) {
             event.preventDefault();
 
             const current =
-                localStorage.getItem(
-                    "sannzyLanguage"
-                ) || "id";
+                getSavedLanguage();
 
 
             setLanguage(
@@ -4126,9 +5128,7 @@ if (otherLabel) {
                 event.preventDefault();
 
                 const current =
-                    localStorage.getItem(
-                        "sannzyLanguage"
-                    ) || "id";
+                    getSavedLanguage();
 
 
                 setLanguage(
@@ -4148,9 +5148,7 @@ if (otherLabel) {
        ===================================================== */
 
     setLanguage(
-        localStorage.getItem(
-            "sannzyLanguage"
-        ) || "id"
+        getSavedLanguage()
     );
 
 
@@ -4479,6 +5477,62 @@ document.addEventListener("keydown", event => {
 <script>
 (function () {
   "use strict";
+  const modal = document.getElementById("sannzyOrderModal");
+  const dialog = modal && modal.querySelector(".ss-order-dialog");
+  const closeButton = document.getElementById("ssOrderClose");
+  if (!modal || !dialog || !closeButton) return;
+
+  let previouslyFocused = null;
+  window.showSannzyOrderModal = function () {
+    previouslyFocused = document.activeElement;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("ss-order-modal-open");
+    window.setTimeout(function () { closeButton.focus({ preventScroll: true }); }, 60);
+  };
+
+  function closeModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("ss-order-modal-open");
+    if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+      previouslyFocused.focus({ preventScroll: true });
+    }
+  }
+
+  closeButton.addEventListener("click", closeModal);
+  modal.querySelectorAll('a[data-popup-section="true"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      // Tutup popup tanpa animasi, lalu biarkan anchor menuju section layanan berjalan.
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("ss-order-modal-open");
+    });
+  });
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal || event.target.closest('[data-ss-order-close="true"]')) closeModal();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeModal();
+    if (event.key === "Tab" && modal.classList.contains("is-open")) {
+      const focusable = Array.from(dialog.querySelectorAll('a[href], button:not([disabled])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
 
   const intro = document.getElementById("sannzyIntro");
   const enterButton = document.getElementById("sannzyIntroEnter");
@@ -4495,15 +5549,21 @@ document.addEventListener("keydown", event => {
     hasStartedExit = true;
     clearTimeout(autoEnterTimer);
 
-    // Crossfade ringan: halaman utama dan intro berubah bersamaan,
-    // tanpa blur/scale besar agar lebih stabil pada perangkat yang lambat.
+    // Kedua perubahan dimulai bersamaan: halaman utama naik/fade-in,
+    // sedangkan intro mengecil dan fade-out, supaya tidak terasa seperti pindah halaman.
     document.body.classList.remove("sannzy-intro-active");
     intro.classList.add("is-exiting");
     enterButton.disabled = true;
 
     window.setTimeout(function () {
       if (intro.parentNode) intro.remove();
-    }, 900);
+      // Tampilkan pilihan order setelah transisi intro benar-benar selesai.
+      window.setTimeout(function () {
+        if (typeof window.showSannzyOrderModal === "function") {
+          window.showSannzyOrderModal();
+        }
+      }, 140);
+    }, 1200);
   }
 
   enterButton.addEventListener("click", enterMainSite);
@@ -4512,6 +5572,18 @@ document.addEventListener("keydown", event => {
   // Pengunjung tetap boleh masuk lebih awal lewat tombol.
   autoEnterTimer = window.setTimeout(enterMainSite, 4700);
 })();
+</script>
+
+
+<script>
+/* SANNZY STORE — entry points for the dedicated social media section */
+document.querySelectorAll('[data-open-social-category]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (typeof openSocialPriceModal === 'function') {
+      openSocialPriceModal(button.dataset.openSocialCategory);
+    }
+  });
+});
 </script>
 
 </body>
